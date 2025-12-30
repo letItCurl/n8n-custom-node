@@ -9,7 +9,7 @@ deploy_timeout: 260
 # Deploy server
 servers:
   web:
-    - xx.xx.xx.xxx
+    - 167.99.94.34
 
 # Proxy with SSL
 proxy:
@@ -56,9 +56,9 @@ env:
     # DB_POSTGRESDB_HOST: n8n-custom-db
     # DB_POSTGRESDB_PORT: 5432
     # DB_POSTGRESDB_DATABASE: n8n
-  secret:
-    - DB_POSTGRESDB_USER
-    - DB_POSTGRESDB_PASSWORD
+  #secret:
+  #  - DB_POSTGRESDB_USER
+  #  - DB_POSTGRESDB_PASSWORD
 
 # Persistent volumes
 volumes:
@@ -78,7 +78,7 @@ aliases:
 #accessories:
 #  db:
 #    image: pgvector/pgvector:pg18-trixie
-#    host: xx.xx.xx.xxx
+#    host: 167.99.94.34
 #    env:
 #      secret:
 #        - POSTGRES_PASSWORD
