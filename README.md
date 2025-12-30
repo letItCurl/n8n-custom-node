@@ -33,9 +33,18 @@ This runs both TypeScript compiler (watch mode) and n8n container concurrently. 
 
 Access n8n at http://localhost:5678
 
+## Test Production Image
+
+```bash
+pnpm docker:test
+```
+
+Builds the Dockerfile and runs it locally - same image that Kamal will deploy.
+
 ## Deploy with Kamal
 
 ### 1. Set environment variables
+> Only if you uncomment the postgres setup
 
 ```bash
 export KAMAL_REGISTRY_PASSWORD=your_dockerhub_token
