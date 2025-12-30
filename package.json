@@ -1,0 +1,60 @@
+{
+  "name": "n8n-nodes-custom",
+  "version": "0.1.0",
+  "description": "Custom n8n community node",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "author": {
+    "name": "Roland Lopez",
+    "email": ""
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "engines": {
+    "node": ">=18.10",
+    "pnpm": ">=9.1"
+  },
+  "packageManager": "pnpm@9.1.4",
+  "main": "index.js",
+  "scripts": {
+    "start": "concurrently --kill-others \"pnpm dev\" \"docker compose up --watch\"",
+    "build": "tsc && gulp build:icons",
+    "docker:test": "docker build -t gnarlylatino/n8n-custom:latest . && docker run --rm -p 5678:5678 --name n8n-custom-deploy gnarlylatino/n8n-custom:latest",
+    "dev": "tsc --watch",
+    "format": "prettier nodes credentials --write",
+    "lint": "eslint nodes credentials package.json",
+    "lintfix": "eslint nodes credentials package.json --fix",
+    "prepublishOnly": "pnpm build && pnpm lint -c .eslintrc.prepublish.js nodes credentials package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/ExampleApiCredentials.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/RandomGenerator/RandomGenerator.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/parser": "^7.2.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^8.56.0",
+    "eslint-plugin-n8n-nodes-base": "^1.16.1",
+    "gulp": "^4.0.2",
+    "n8n-workflow": "*",
+    "prettier": "^3.2.5",
+    "typescript": "~5.4.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
